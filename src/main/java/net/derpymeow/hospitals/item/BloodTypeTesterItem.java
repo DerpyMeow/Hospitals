@@ -2,7 +2,6 @@ package net.derpymeow.hospitals.item;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +17,7 @@ import java.util.List;
 
 public class BloodTypeTesterItem extends Item {
 	public BloodTypeTesterItem() {
-		super(new Item.Properties().durability(8).rarity(Rarity.COMMON));
+		super(new Item.Properties().durability(8));
 	}
 
 	@Override

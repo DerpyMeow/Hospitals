@@ -18,7 +18,7 @@ public class TestttProcedure {
 		if (entity instanceof Player _player && !_player.level().isClientSide())
 			_player.displayClientMessage(
 					Component.literal(
-							(new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(ResourceLocation.parse("hopsitals:blood_bags"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).getDisplayName().getString())),
+							(new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("hopsitals:blood_bags"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).getDisplayName().getString())),
 					false);
 	}
 }

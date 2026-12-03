@@ -14,66 +14,58 @@ public class RandomBloodTypeOnFirstJoinProcedure {
 		random_number_local = Mth.nextInt(RandomSource.create(), 1, 8);
 		if (random_number_local == 1) {
 			{
-				String _setval = "O-";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "O-";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 2) {
 			{
-				String _setval = "O+";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "O+";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 3) {
 			{
-				String _setval = "B-";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "B-";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 4) {
 			{
-				String _setval = "B+";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "B+";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 5) {
 			{
-				String _setval = "A-";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "A-";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 6) {
 			{
-				String _setval = "A+";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "A+";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 7) {
 			{
-				String _setval = "AB-";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "AB-";
+					capability.markSyncDirty();
 				});
 			}
 		} else if (random_number_local == 8) {
 			{
-				String _setval = "AB+";
-				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.blood_type = _setval;
-					capability.syncPlayerVariables(entity);
+				entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.blood_type = "AB+";
+					capability.markSyncDirty();
 				});
 			}
 		}

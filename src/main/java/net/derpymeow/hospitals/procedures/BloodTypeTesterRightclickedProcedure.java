@@ -14,7 +14,7 @@ public class BloodTypeTesterRightclickedProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof Player _player && !_player.level().isClientSide())
-			_player.displayClientMessage(Component.literal(("Your Blood Type Is " + (entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new HospitalsModVariables.PlayerVariables())).blood_type)), false);
+			_player.displayClientMessage(Component.literal(("Your Blood Type Is " + entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).orElseGet(HospitalsModVariables.PlayerVariables::new).blood_type)), false);
 		{
 			ItemStack _ist = itemstack;
 			if (_ist.hurt(1, RandomSource.create(), null)) {

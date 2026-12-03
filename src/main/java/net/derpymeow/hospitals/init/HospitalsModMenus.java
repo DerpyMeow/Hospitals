@@ -15,13 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.client.Minecraft;
 
-import net.derpymeow.hospitals.world.inventory.Textbooksteel101GUIMenu;
-import net.derpymeow.hospitals.world.inventory.Textbookpill101GUIMenu;
-import net.derpymeow.hospitals.world.inventory.Textbookchem101GUIMenu;
-import net.derpymeow.hospitals.world.inventory.Textbookblood101GUIMenu;
-import net.derpymeow.hospitals.world.inventory.Textbookbasic101GUIMenu;
-import net.derpymeow.hospitals.world.inventory.PurifierGuiMenu;
-import net.derpymeow.hospitals.world.inventory.CentrifugeGUIMenu;
+import net.derpymeow.hospitals.world.inventory.*;
 import net.derpymeow.hospitals.network.MenuStateUpdateMessage;
 import net.derpymeow.hospitals.HospitalsMod;
 

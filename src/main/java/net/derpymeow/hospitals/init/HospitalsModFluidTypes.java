@@ -13,5 +13,5 @@ import net.derpymeow.hospitals.HospitalsMod;
 
 public class HospitalsModFluidTypes {
 	public static final DeferredRegister<FluidType> REGISTRY = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, HospitalsMod.MODID);
-	public static final RegistryObject<FluidType> MIXED_BLOOD_TYPE = REGISTRY.register("mixed_blood", () -> new MixedBloodFluidType());
+	public static final RegistryObject<FluidType> MIXED_BLOOD_TYPE = REGISTRY.register("mixed_blood", MixedBloodFluidType::new);
 }

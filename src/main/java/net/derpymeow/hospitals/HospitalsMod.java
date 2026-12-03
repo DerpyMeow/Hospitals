@@ -14,26 +14,22 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.common.MinecraftForge;
 
+import net.minecraft.server.TickTask;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.FriendlyByteBuf;
 
-import net.derpymeow.hospitals.init.HospitalsModVillagerProfessions;
-import net.derpymeow.hospitals.init.HospitalsModTabs;
-import net.derpymeow.hospitals.init.HospitalsModMenus;
-import net.derpymeow.hospitals.init.HospitalsModItems;
-import net.derpymeow.hospitals.init.HospitalsModFluids;
-import net.derpymeow.hospitals.init.HospitalsModFluidTypes;
-import net.derpymeow.hospitals.init.HospitalsModEntities;
-import net.derpymeow.hospitals.init.HospitalsModBlocks;
+import net.derpymeow.hospitals.init.*;
 
 import java.util.function.Supplier;
 import java.util.function.Function;
 import java.util.function.BiConsumer;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.List;
-import java.util.Collection;
-import java.util.ArrayList;
-import java.util.AbstractMap;
+import java.util.Queue;
+import java.util.PriorityQueue;
+import java.util.Comparator;
+
+import it.unimi.dsi.fastutil.ints.IntObjectPair;
+import it.unimi.dsi.fastutil.ints.IntObjectImmutablePair;
 
 @Mod("hospitals")
 public class HospitalsMod {
@@ -45,19 +41,14 @@ public class HospitalsMod {
 		// End of user code block mod constructor
 		MinecraftForge.EVENT_BUS.register(this);
 		IEventBus bus = context.getModEventBus();
-
 		HospitalsModBlocks.REGISTRY.register(bus);
-
 		HospitalsModItems.REGISTRY.register(bus);
 		HospitalsModEntities.REGISTRY.register(bus);
-
 		HospitalsModTabs.REGISTRY.register(bus);
-
-		HospitalsModVillagerProfessions.PROFESSIONS.register(bus);
 		HospitalsModMenus.REGISTRY.register(bus);
+		HospitalsModVillagerProfessions.PROFESSIONS.register(bus);
 		HospitalsModFluids.REGISTRY.register(bus);
 		HospitalsModFluidTypes.REGISTRY.register(bus);
-
 		// Start of user code block mod init
 		// End of user code block mod init
 	}
@@ -65,7 +56,7 @@ public class HospitalsMod {
 	// Start of user code block mod methods
 	// End of user code block mod methods
 	private static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(MODID, MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
+	public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(new ResourceLocation(MODID, MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	private static int messageID = 0;
 
 	public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {
@@ -73,24 +64,25 @@ public class HospitalsMod {
 		messageID++;
 	}
 
-	private static final Collection<AbstractMap.SimpleEntry<Runnable, Integer>> workQueue = new ConcurrentLinkedQueue<>();
+	private static final Queue<IntObjectPair<Runnable>> workToBeScheduled = new ConcurrentLinkedQueue<>();
+	private static final PriorityQueue<TickTask> workQueue = new PriorityQueue<>(Comparator.comparingInt(TickTask::getTick));
 
-	public static void queueServerWork(int tick, Runnable action) {
+	public static void queueServerWork(int delay, Runnable action) {
 		if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER)
-			workQueue.add(new AbstractMap.SimpleEntry<>(action, tick));
+			workToBeScheduled.add(new IntObjectImmutablePair<>(delay, action));
 	}
 
 	@SubscribeEvent
 	public void tick(TickEvent.ServerTickEvent event) {
 		if (event.phase == TickEvent.Phase.END) {
-			List<AbstractMap.SimpleEntry<Runnable, Integer>> actions = new ArrayList<>();
-			workQueue.forEach(work -> {
-				work.setValue(work.getValue() - 1);
-				if (work.getValue() == 0)
-					actions.add(work);
-			});
-			actions.forEach(e -> e.getKey().run());
-			workQueue.removeAll(actions);
+			int currentTick = event.getServer().getTickCount();
+			IntObjectPair<Runnable> work;
+			while ((work = workToBeScheduled.poll()) != null) {
+				workQueue.add(new TickTask(currentTick + work.leftInt(), work.right()));
+			}
+			while (!workQueue.isEmpty() && currentTick >= workQueue.peek().getTick()) {
+				workQueue.poll().run();
+			}
 		}
 	}
 }

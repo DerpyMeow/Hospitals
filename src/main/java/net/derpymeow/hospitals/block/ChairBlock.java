@@ -17,37 +17,36 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
+import com.google.common.collect.ImmutableMap;
+
 public class ChairBlock extends Block {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+	private final ImmutableMap<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public ChairBlock() {
 		super(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
-	@Override
-	public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
-		return true;
+	private ImmutableMap<BlockState, VoxelShape> makeShapes() {
+		return this.getShapeForEachState(state -> {
+			return switch (state.getValue(FACING)) {
+				default -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 0, 16, 27, 1));
+				case NORTH -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 15, 16, 27, 16));
+				case EAST -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 0, 1, 27, 16));
+				case WEST -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(15, 10, 0, 16, 27, 16));
+			};
+		});
 	}
 
 	@Override
-	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
-		return 0;
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return shapes.get(state);
 	}
 
 	@Override
 	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
 		return Shapes.empty();
-	}
-
-	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-		return switch (state.getValue(FACING)) {
-			default -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 0, 16, 27, 1));
-			case NORTH -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 15, 16, 27, 16));
-			case EAST -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(0, 10, 0, 1, 27, 16));
-			case WEST -> Shapes.or(box(0, 0, 0, 16, 9, 16), box(15, 10, 0, 16, 27, 16));
-		};
 	}
 
 	@Override

@@ -18,6 +18,8 @@ public class Textbookchem101GUIScreen extends AbstractContainerScreen<Textbookch
 	private final int x, y, z;
 	private final Player entity;
 	private boolean menuStateUpdateActive = false;
+	private static final ResourceLocation BACKGROUND = new ResourceLocation("hospitals:textures/screens/textbookchem_101_gui.png");
+	private static final ResourceLocation IMAGE_0 = new ResourceLocation("hospitals:textures/screens/pc_medium.png");
 
 	public Textbookchem101GUIScreen(Textbookchem101GUIMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
@@ -36,8 +38,6 @@ public class Textbookchem101GUIScreen extends AbstractContainerScreen<Textbookch
 		menuStateUpdateActive = false;
 	}
 
-	private static final ResourceLocation texture = ResourceLocation.parse("hospitals:textures/screens/textbookchem_101_gui.png");
-
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
@@ -50,8 +50,8 @@ public class Textbookchem101GUIScreen extends AbstractContainerScreen<Textbookch
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
-		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
-		guiGraphics.blit(ResourceLocation.parse("hospitals:textures/screens/pc_medium.png"), this.leftPos + 6, this.topPos + 5, 0, 0, 320, 180, 320, 180);
+		guiGraphics.blit(BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+		guiGraphics.blit(IMAGE_0, this.leftPos + 6, this.topPos + 5, 0, 0, 320, 180, 320, 180);
 		RenderSystem.disableBlend();
 	}
 

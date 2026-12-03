@@ -21,7 +21,8 @@ public class PurifierGuiScreen extends AbstractContainerScreen<PurifierGuiMenu> 
 	private final int x, y, z;
 	private final Player entity;
 	private boolean menuStateUpdateActive = false;
-	ImageButton imagebutton_1;
+	private ImageButton imagebutton_1;
+	private static final ResourceLocation BACKGROUND = new ResourceLocation("hospitals:textures/screens/purifier_gui.png");
 
 	public PurifierGuiScreen(PurifierGuiMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
@@ -45,8 +46,6 @@ public class PurifierGuiScreen extends AbstractContainerScreen<PurifierGuiMenu> 
 		return true;
 	}
 
-	private static final ResourceLocation texture = ResourceLocation.parse("hospitals:textures/screens/purifier_gui.png");
-
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
@@ -59,7 +58,7 @@ public class PurifierGuiScreen extends AbstractContainerScreen<PurifierGuiMenu> 
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
-		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+		guiGraphics.blit(BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		RenderSystem.disableBlend();
 	}
 
@@ -80,7 +79,7 @@ public class PurifierGuiScreen extends AbstractContainerScreen<PurifierGuiMenu> 
 	@Override
 	public void init() {
 		super.init();
-		imagebutton_1 = new ImageButton(this.leftPos + 69, this.topPos + 25, 40, 40, 0, 0, 40, ResourceLocation.parse("hospitals:textures/screens/atlas/imagebutton_1.png"), 40, 80, e -> {
+		imagebutton_1 = new ImageButton(this.leftPos + 69, this.topPos + 25, 40, 40, 0, 0, 40, new ResourceLocation("hospitals:textures/screens/atlas/imagebutton_1.png"), 40, 80, e -> {
 			int x = PurifierGuiScreen.this.x;
 			int y = PurifierGuiScreen.this.y;
 			if (true) {

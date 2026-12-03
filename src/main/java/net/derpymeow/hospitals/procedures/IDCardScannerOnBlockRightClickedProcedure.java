@@ -1,5 +1,6 @@
 package net.derpymeow.hospitals.procedures;
 
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,8 +23,8 @@ public class IDCardScannerOnBlockRightClickedProcedure {
 			return;
 		ItemStack id_item = ItemStack.EMPTY;
 		id_item = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
-		if (id_item.is(ItemTags.create(ResourceLocation.parse("hospitals:valid_id_for_scanner")))) {
-			if (!(blockstate.getBlock().getStateDefinition().getProperty("is_unlocked") instanceof BooleanProperty _getbp3 && blockstate.getValue(_getbp3))) {
+		if (id_item.is(ItemTags.create(new ResourceLocation("hospitals:valid_id_for_scanner")))) {
+			if (!(getPropertyByName(blockstate, "is_unlocked") instanceof BooleanProperty _getbp3 && blockstate.getValue(_getbp3))) {
 				{
 					BlockPos _pos = BlockPos.containing(x, y, z);
 					BlockState _bs = world.getBlockState(_pos);
@@ -203,5 +204,14 @@ public class IDCardScannerOnBlockRightClickedProcedure {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.literal("Invalid ID"), true);
 		}
+	}
+
+	private static Property<?> getPropertyByName(BlockState state, String name) {
+		for (Property<?> property : state.getProperties()) {
+			if (property.getName().equals(name)) {
+				return property;
+			}
+		}
+		return null;
 	}
 }

@@ -21,7 +21,8 @@ public class CentrifugeGUIScreen extends AbstractContainerScreen<CentrifugeGUIMe
 	private final int x, y, z;
 	private final Player entity;
 	private boolean menuStateUpdateActive = false;
-	ImageButton imagebutton_1;
+	private ImageButton imagebutton_1;
+	private static final ResourceLocation BACKGROUND = new ResourceLocation("hospitals:textures/screens/centrifuge_gui.png");
 
 	public CentrifugeGUIScreen(CentrifugeGUIMenu container, Inventory inventory, Component text) {
 		super(container, inventory, text);
@@ -40,8 +41,6 @@ public class CentrifugeGUIScreen extends AbstractContainerScreen<CentrifugeGUIMe
 		menuStateUpdateActive = false;
 	}
 
-	private static final ResourceLocation texture = ResourceLocation.parse("hospitals:textures/screens/centrifuge_gui.png");
-
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
@@ -54,7 +53,7 @@ public class CentrifugeGUIScreen extends AbstractContainerScreen<CentrifugeGUIMe
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
-		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+		guiGraphics.blit(BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		RenderSystem.disableBlend();
 	}
 
@@ -75,7 +74,7 @@ public class CentrifugeGUIScreen extends AbstractContainerScreen<CentrifugeGUIMe
 	@Override
 	public void init() {
 		super.init();
-		imagebutton_1 = new ImageButton(this.leftPos + 74, this.topPos + 22, 40, 40, 0, 0, 40, ResourceLocation.parse("hospitals:textures/screens/atlas/imagebutton_1.png"), 40, 80, e -> {
+		imagebutton_1 = new ImageButton(this.leftPos + 74, this.topPos + 22, 40, 40, 0, 0, 40, new ResourceLocation("hospitals:textures/screens/atlas/imagebutton_1.png"), 40, 80, e -> {
 			int x = CentrifugeGUIScreen.this.x;
 			int y = CentrifugeGUIScreen.this.y;
 			if (true) {

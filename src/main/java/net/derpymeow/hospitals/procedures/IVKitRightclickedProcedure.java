@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffects;
@@ -14,9 +15,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.util.RandomSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.NonNullList;
 
 import net.derpymeow.hospitals.network.HospitalsModVariables;
 import net.derpymeow.hospitals.init.HospitalsModItems;
+
+import java.util.List;
 
 public class IVKitRightclickedProcedure {
 	public static void execute(LevelAccessor world, Entity entity, ItemStack itemstack) {
@@ -31,7 +35,7 @@ public class IVKitRightclickedProcedure {
 		String tRh = "";
 		String tRh_written = "";
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
-			tRaw = ((entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new HospitalsModVariables.PlayerVariables())).blood_type).toUpperCase();
+			tRaw = (entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).orElseGet(HospitalsModVariables.PlayerVariables::new).blood_type).toUpperCase();
 			if (tRaw.contains("AB")) {
 				tABO = "AB";
 			} else if (tRaw.contains("A")) {
@@ -52,69 +56,63 @@ public class IVKitRightclickedProcedure {
 			matched = false;
 			matchTier = 0;
 			chosenBag = new ItemStack(Blocks.AIR).copy();
-			if (!foundbag && (entity instanceof Player _playerHasItem
-					? _playerHasItem.getInventory().contains(new ItemStack(ForgeRegistries.ITEMS.getValue(ResourceLocation.parse((("hospitals:bloodbag" + (tABO).toLowerCase() + (tRh_written).toLowerCase())).toLowerCase(java.util.Locale.ENGLISH)))))
-					: false)) {
+			if (!foundbag && hasEntityInInventory(entity, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation((("hospitals:bloodbag" + (tABO).toLowerCase() + (tRh_written).toLowerCase())).toLowerCase(java.util.Locale.ENGLISH)))))) {
 				foundbag = true;
 				matchTier = 2;
-				chosenBag = new ItemStack(ForgeRegistries.ITEMS.getValue(ResourceLocation.parse((("hospitals:bloodbag" + (tABO).toLowerCase() + (tRh_written).toLowerCase())).toLowerCase(java.util.Locale.ENGLISH)))).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get())) : false) && DonationLogicProcedure.execute("O-", tRaw)) {
+				chosenBag = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation((("hospitals:bloodbag" + (tABO).toLowerCase() + (tRh_written).toLowerCase())).toLowerCase(java.util.Locale.ENGLISH)))).copy();
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get())) && DonationLogicProcedure.execute("O-", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get())) : false) && DonationLogicProcedure.execute("O+", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get())) && DonationLogicProcedure.execute("O+", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get())) : false) && DonationLogicProcedure.execute("A-", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get())) && DonationLogicProcedure.execute("A-", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get())) : false) && DonationLogicProcedure.execute("A+", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get())) && DonationLogicProcedure.execute("A+", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get())) : false) && DonationLogicProcedure.execute("B-", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get())) && DonationLogicProcedure.execute("B-", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get())) : false) && DonationLogicProcedure.execute("B+", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get())) && DonationLogicProcedure.execute("B+", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get())) : false) && DonationLogicProcedure.execute("AB-", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get())) && DonationLogicProcedure.execute("AB-", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get()).copy();
-			} else if (!foundbag && (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get())) : false) && DonationLogicProcedure.execute("AB+", tRaw)) {
+			} else if (!foundbag && hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get())) && DonationLogicProcedure.execute("AB+", tRaw)) {
 				foundbag = true;
 				matchTier = 1;
 				chosenBag = new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get()).copy();
-			} else if (!foundbag && ((entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get())) : false)
-					|| (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get())) : false))) {
+			} else if (!foundbag && (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get())) || hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get()))
+					|| hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get())) || hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get()))
+					|| hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get())) || hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get()))
+					|| hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get())) || hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get())))) {
 				foundbag = true;
 				matchTier = -1;
-				if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get())) : false) {
+				if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGONEGATIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGOPOSITIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGANEGATIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGAPOSITIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGBNEGATIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGBPOSITIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGABNEGATIVE.get()).copy();
-				} else if (entity instanceof Player _playerHasItem ? _playerHasItem.getInventory().contains(new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get())) : false) {
+				} else if (hasEntityInInventory(entity, new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get()))) {
 					chosenBag = new ItemStack(HospitalsModItems.BLOODBAGABPOSITIVE.get()).copy();
 				}
 			}
@@ -192,5 +190,20 @@ public class IVKitRightclickedProcedure {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.literal("You're Already Full Health"), true);
 		}
+	}
+
+	private static boolean hasEntityInInventory(Entity entity, ItemStack itemstack) {
+		if (entity instanceof Player player) {
+			Inventory inventory = player.getInventory();
+			List<NonNullList<ItemStack>> compartments = com.google.common.collect.ImmutableList.of(inventory.items, inventory.armor, inventory.offhand);
+			for (List<ItemStack> list : compartments) {
+				for (ItemStack itemstack2 : list) {
+					if (!itemstack2.isEmpty() && ItemStack.isSameItem(itemstack2, itemstack)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 }

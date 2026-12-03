@@ -19,7 +19,7 @@ public class EmptySyringeLivingEntityIsHitWithItemProcedure {
 			return;
 		if (entity instanceof Player) {
 			if (sourceentity instanceof Player _player) {
-				ItemStack _setstack = StringtoitembloodProcedure.execute((entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new HospitalsModVariables.PlayerVariables())).blood_type).copy();
+				ItemStack _setstack = StringtoitembloodProcedure.execute(entity.getCapability(HospitalsModVariables.PLAYER_VARIABLES).orElseGet(HospitalsModVariables.PlayerVariables::new).blood_type).copy();
 				_setstack.setCount(1);
 				ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 			}

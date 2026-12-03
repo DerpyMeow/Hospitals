@@ -28,40 +28,39 @@ import net.minecraft.core.BlockPos;
 import net.derpymeow.hospitals.procedures.IDCardScannerOnBlockRightClickedProcedure;
 import net.derpymeow.hospitals.procedures.IDCardScannerEmittedRedstonePowerProcedure;
 
+import com.google.common.collect.ImmutableMap;
+
 public class IDCardScannerBlock extends Block {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty IS_UNLOCKED = BooleanProperty.create("is_unlocked");
 	public static final IntegerProperty POWER = BlockStateProperties.POWER;
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+	private final ImmutableMap<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public IDCardScannerBlock() {
 		super(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(IS_UNLOCKED, false).setValue(POWER, 0).setValue(POWERED, true));
 	}
 
-	@Override
-	public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
-		return true;
+	private ImmutableMap<BlockState, VoxelShape> makeShapes() {
+		return this.getShapeForEachState(state -> {
+			return switch (state.getValue(FACING)) {
+				default -> box(0, 0, 0, 16, 16, 3);
+				case NORTH -> box(0, 0, 13, 16, 16, 16);
+				case EAST -> box(0, 0, 0, 3, 16, 16);
+				case WEST -> box(13, 0, 0, 16, 16, 16);
+			};
+		});
 	}
 
 	@Override
-	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
-		return 0;
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return shapes.get(state);
 	}
 
 	@Override
 	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
 		return Shapes.empty();
-	}
-
-	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-		return switch (state.getValue(FACING)) {
-			default -> box(0, 0, 0, 16, 16, 3);
-			case NORTH -> box(0, 0, 13, 16, 16, 16);
-			case EAST -> box(0, 0, 0, 3, 16, 16);
-			case WEST -> box(13, 0, 0, 16, 16, 16);
-		};
 	}
 
 	@Override

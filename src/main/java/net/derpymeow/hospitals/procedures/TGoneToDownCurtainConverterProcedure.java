@@ -17,44 +17,12 @@ import net.derpymeow.hospitals.init.HospitalsModBlocks;
 public class TGoneToDownCurtainConverterProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
 		if ((world.getBlockState(BlockPos.containing(x + 1, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSEGMENTEMPTY.get()) {
-			world.setBlock(BlockPos.containing(x + 1, y, z + 0), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
+			world.setBlock(BlockPos.containing(x + 1, y, z + 0), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))),
+					3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get() == (world.getBlockState(BlockPos.containing(x + 1, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 1, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 1, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 1, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x + 1, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 1, y, z + 0), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -67,44 +35,11 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x + 1, y, z, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x - 1, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSEGMENTEMPTY.get()) {
-			world.setBlock(BlockPos.containing(x - 1, y, z), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x - 1, y, z))))))), 3);
+			world.setBlock(BlockPos.containing(x - 1, y, z), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x - 1, y, z))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get() == (world.getBlockState(BlockPos.containing(x - 1, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x - 1, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x - 1, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x - 1, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x - 1, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x - 1, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x - 1, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x - 1, y, z + 0), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -117,44 +52,11 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x - 1, y, z, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z + 1))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSEGMENTEMPTY.get()) {
-			world.setBlock(BlockPos.containing(x, y, z + 1), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z + 1))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z + 1), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z + 1))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 1))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 1))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z + 1))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 1), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z + 1))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 1),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z + 1))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 0, y, z + 1), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -167,44 +69,11 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x, y, z + 1, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z - 1))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSEGMENTEMPTY.get()) {
-			world.setBlock(BlockPos.containing(x, y, z - 1), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z - 1))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z - 1), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z - 1))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z - 1))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z - 1))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z - 1))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z - 1), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z - 1))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z - 1),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z - 1))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 0, y, z - 1), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -217,44 +86,11 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x, y, z - 1, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSEGMENTEMPTY.get()) {
-			world.setBlock(BlockPos.containing(x, y, z), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENT.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -266,44 +102,12 @@ public class TGoneToDownCurtainConverterProcedure {
 			}
 		}
 		if ((world.getBlockState(BlockPos.containing(x + 1, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER.get()) {
-			world.setBlock(BlockPos.containing(x + 1, y, z + 0), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
+			world.setBlock(BlockPos.containing(x + 1, y, z + 0),
+					(blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get() == (world.getBlockState(BlockPos.containing(x + 1, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 1, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 1, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 1, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x + 1, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 1, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 1, y, z + 0), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -316,44 +120,12 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x + 1, y, z, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x - 1, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER.get()) {
-			world.setBlock(BlockPos.containing(x - 1, y, z), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x - 1, y, z))))))), 3);
+			world.setBlock(BlockPos.containing(x - 1, y, z), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x - 1, y, z))))))),
+					3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get() == (world.getBlockState(BlockPos.containing(x - 1, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x - 1, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x - 1, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x - 1, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x - 1, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x - 1, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x - 1, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x - 1, y, z + 0), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -366,44 +138,12 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x - 1, y, z, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z + 1))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER.get()) {
-			world.setBlock(BlockPos.containing(x, y, z + 1), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z + 1))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z + 1), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z + 1))))))),
+					3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 1))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 1))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z + 1))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 1), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z + 1))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 1),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z + 1))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 0, y, z + 1), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -416,44 +156,12 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x, y, z + 1, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z - 1))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER.get()) {
-			world.setBlock(BlockPos.containing(x, y, z - 1), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z - 1))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z - 1), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z - 1))))))),
+					3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z - 1))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z - 1))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z - 1))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z - 1), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z - 1))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z - 1),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z - 1))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x + 0, y, z - 1), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -466,44 +174,11 @@ public class TGoneToDownCurtainConverterProcedure {
 			TGoneToDownCurtainConverterProcedure.execute(world, x, y, z - 1, blockstate);
 		}
 		if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER.get()) {
-			world.setBlock(BlockPos.containing(x, y, z), (new Object() {
-				public BlockState with(BlockState _bs, Direction newValue) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-						return _bs.setValue(_dp, newValue);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-				}
-			}.with(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-				public Direction getDirection(BlockState _bs) {
-					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-					if (_prop instanceof DirectionProperty _dp)
-						return _bs.getValue(_dp);
-					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
-				}
-			}.getDirection((world.getBlockState(BlockPos.containing(x, y, z))))))), 3);
+			world.setBlock(BlockPos.containing(x, y, z), (blockStateWithDirection(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x, y, z))))))), 3);
 			if (!(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get() == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 0))).getBlock())) {
 				if (Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 2, z + 0))).getBlock() && Blocks.AIR == (world.getBlockState(BlockPos.containing(x + 0, y - 1, z + 0))).getBlock()) {
-					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 0), (new Object() {
-						public BlockState with(BlockState _bs, Direction newValue) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-								return _bs.setValue(_dp, newValue);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-						}
-					}.with(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (new Object() {
-						public Direction getDirection(BlockState _bs) {
-							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-							if (_prop instanceof DirectionProperty _dp)
-								return _bs.getValue(_dp);
-							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-									? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-									: Direction.NORTH;
-						}
-					}.getDirection((world.getBlockState(BlockPos.containing(x + 0, y, z + 0))))))), 3);
+					world.setBlock(BlockPos.containing(x + 0, y - 2, z + 0),
+							(blockStateWithDirection(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER.get().defaultBlockState(), (getDirectionFromBlockState((world.getBlockState(BlockPos.containing(x + 0, y, z + 0))))))), 3);
 				} else {
 					world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
 					if (world instanceof ServerLevel _level) {
@@ -514,5 +189,30 @@ public class TGoneToDownCurtainConverterProcedure {
 				}
 			}
 		}
+	}
+
+	private static Direction getDirectionFromBlockState(BlockState blockState) {
+		Property<?> prop = getPropertyByName(blockState, "facing");
+		if (prop instanceof DirectionProperty dp)
+			return blockState.getValue(dp);
+		prop = getPropertyByName(blockState, "axis");
+		return prop instanceof EnumProperty ep && ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) blockState.getValue(ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+	}
+
+	private static BlockState blockStateWithDirection(BlockState blockState, Direction newValue) {
+		Property<?> prop = blockState.getBlock().getStateDefinition().getProperty("facing");
+		if (prop instanceof DirectionProperty dp && dp.getPossibleValues().contains(newValue))
+			return blockState.setValue(dp, newValue);
+		prop = blockState.getBlock().getStateDefinition().getProperty("axis");
+		return prop instanceof EnumProperty ep && ep.getPossibleValues().contains(newValue.getAxis()) ? blockState.setValue(ep, newValue.getAxis()) : blockState;
+	}
+
+	private static Property<?> getPropertyByName(BlockState state, String name) {
+		for (Property<?> property : state.getProperties()) {
+			if (property.getName().equals(name)) {
+				return property;
+			}
+		}
+		return null;
 	}
 }

@@ -29,9 +29,9 @@ public class MixedBloodFluidType extends FluidType {
 	@Override
 	public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
 		consumer.accept(new IClientFluidTypeExtensions() {
-			private static final ResourceLocation STILL_TEXTURE = ResourceLocation.parse("hospitals:block/blood_still");
-			private static final ResourceLocation FLOWING_TEXTURE = ResourceLocation.parse("hospitals:block/blood_flowing");
-			private static final ResourceLocation RENDER_OVERLAY_TEXTURE = ResourceLocation.parse("hospitals:textures/blood_swimming_overlay.png");
+			private static final ResourceLocation STILL_TEXTURE = new ResourceLocation("hospitals:block/blood_still");
+			private static final ResourceLocation FLOWING_TEXTURE = new ResourceLocation("hospitals:block/blood_flowing");
+			private static final ResourceLocation RENDER_OVERLAY_TEXTURE = new ResourceLocation("hospitals:textures/blood_swimming_overlay.png");
 
 			@Override
 			public ResourceLocation getStillTexture() {

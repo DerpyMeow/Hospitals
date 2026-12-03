@@ -10,13 +10,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 
-import net.derpymeow.hospitals.client.gui.Textbooksteel101GUIScreen;
-import net.derpymeow.hospitals.client.gui.Textbookpill101GUIScreen;
-import net.derpymeow.hospitals.client.gui.Textbookchem101GUIScreen;
-import net.derpymeow.hospitals.client.gui.Textbookblood101GUIScreen;
-import net.derpymeow.hospitals.client.gui.Textbookbasic101GUIScreen;
-import net.derpymeow.hospitals.client.gui.PurifierGuiScreen;
-import net.derpymeow.hospitals.client.gui.CentrifugeGUIScreen;
+import net.derpymeow.hospitals.client.gui.*;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class HospitalsModScreens {

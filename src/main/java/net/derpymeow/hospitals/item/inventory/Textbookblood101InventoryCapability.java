@@ -51,11 +51,6 @@ public class Textbookblood101InventoryCapability implements ICapabilitySerializa
 	private ItemStackHandler createItemHandler() {
 		return new ItemStackHandler(9) {
 			@Override
-			public int getSlotLimit(int slot) {
-				return 99;
-			}
-
-			@Override
 			public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
 				return stack.getItem() != HospitalsModItems.TEXTBOOKBLOOD_101.get();
 			}

@@ -17,49 +17,24 @@ public class BtypesetProcedure {
 		if (entity == null)
 			return;
 		{
-			String _setval = (((StringArgumentType.getString(arguments, "set_type")).replace("]", "")).replace(" ", "")).toUpperCase();
-			(new Object() {
-				public Entity getEntity() {
-					try {
-						return EntityArgument.getEntity(arguments, "pname");
-					} catch (CommandSyntaxException e) {
-						e.printStackTrace();
-						return null;
-					}
-				}
-			}.getEntity()).getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.blood_type = _setval;
-				capability.syncPlayerVariables((new Object() {
-					public Entity getEntity() {
-						try {
-							return EntityArgument.getEntity(arguments, "pname");
-						} catch (CommandSyntaxException e) {
-							e.printStackTrace();
-							return null;
-						}
-					}
-				}.getEntity()));
+			(commandParameterEntity(arguments, "pname")).getCapability(HospitalsModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+				capability.blood_type = (((StringArgumentType.getString(arguments, "set_type")).replace("]", "")).replace(" ", "")).toUpperCase();
+				capability.markSyncDirty();
 			});
 		}
 		if (entity instanceof Player _player && !_player.level().isClientSide())
-			_player.displayClientMessage(Component.literal(("Set blood type of " + (new Object() {
-				public Entity getEntity() {
-					try {
-						return EntityArgument.getEntity(arguments, "pname");
-					} catch (CommandSyntaxException e) {
-						e.printStackTrace();
-						return null;
-					}
-				}
-			}.getEntity()).getDisplayName().getString() + " to " + (((((new Object() {
-				public Entity getEntity() {
-					try {
-						return EntityArgument.getEntity(arguments, "pname");
-					} catch (CommandSyntaxException e) {
-						e.printStackTrace();
-						return null;
-					}
-				}
-			}.getEntity()).getCapability(HospitalsModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new HospitalsModVariables.PlayerVariables())).blood_type).replace("]", "")).replace(" ", "")).toUpperCase())), false);
+			_player.displayClientMessage(
+					Component.literal(("Set blood type of " + (commandParameterEntity(arguments, "pname")).getDisplayName().getString() + " to "
+							+ (((commandParameterEntity(arguments, "pname")).getCapability(HospitalsModVariables.PLAYER_VARIABLES).orElseGet(HospitalsModVariables.PlayerVariables::new).blood_type.replace("]", "")).replace(" ", "")).toUpperCase())),
+					false);
+	}
+
+	private static Entity commandParameterEntity(CommandContext<CommandSourceStack> arguments, String parameter) {
+		try {
+			return EntityArgument.getEntity(arguments, parameter);
+		} catch (CommandSyntaxException e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 }

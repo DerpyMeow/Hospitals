@@ -28,17 +28,9 @@ public class UlsProcedure {
 	private static void execute(@Nullable Event event, Entity entity) {
 		if (entity == null)
 			return;
-		if (!(new Object() {
-			public boolean hasRecipe(Entity _ent, ResourceLocation recipe) {
-				if (_ent instanceof ServerPlayer _player)
-					return _player.getRecipeBook().contains(recipe);
-				else if (_ent.level().isClientSide() && _ent instanceof LocalPlayer _player)
-					return _player.getRecipeBook().contains(recipe);
-				return false;
-			}
-		}.hasRecipe(entity, ResourceLocation.parse("hospitals:pbr_0")))) {
+		if (!hasEntityRecipe(entity, new ResourceLocation("hospitals:pbr_0"))) {
 			if (entity instanceof ServerPlayer _player) {
-				Advancement _adv = _player.server.getAdvancements().getAdvancement(ResourceLocation.parse("hospitals:hosptials_gettingstarted"));
+				Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("hospitals:hosptials_gettingstarted"));
 				AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
 				if (!_ap.isDone()) {
 					for (String criteria : _ap.getRemainingCriteria())
@@ -47,5 +39,13 @@ public class UlsProcedure {
 			}
 			RandomBloodTypeOnFirstJoinProcedure.execute(entity);
 		}
+	}
+
+	private static boolean hasEntityRecipe(Entity entity, ResourceLocation recipe) {
+		if (entity instanceof ServerPlayer player)
+			return player.getRecipeBook().contains(recipe);
+		else if (entity instanceof LocalPlayer player && player.level().isClientSide())
+			return player.getRecipeBook().contains(recipe);
+		return false;
 	}
 }

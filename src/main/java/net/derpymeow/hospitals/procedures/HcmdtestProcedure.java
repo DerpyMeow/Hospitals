@@ -21,12 +21,12 @@ public class HcmdtestProcedure {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.literal("Hospitals: Developer Mode Active! Please Do Not Use!"), false);
 			HospitalsModVariables.MapVariables.get(world).dev_mode = true;
-			HospitalsModVariables.MapVariables.get(world).syncData(world);
+			HospitalsModVariables.MapVariables.get(world).markSyncDirty();
 		} else if (BoolArgumentType.getBool(arguments, "dmtf") == false) {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.literal("Hospitals: Disabled Developer Mode"), false);
 			HospitalsModVariables.MapVariables.get(world).dev_mode = false;
-			HospitalsModVariables.MapVariables.get(world).syncData(world);
+			HospitalsModVariables.MapVariables.get(world).markSyncDirty();
 		}
 	}
 }

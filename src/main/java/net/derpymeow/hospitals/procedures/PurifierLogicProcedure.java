@@ -24,23 +24,17 @@ public class PurifierLogicProcedure {
 						.get()) {
 			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
 				_menu.getSlots().get(0).remove(1);
-				_player.containerMenu.broadcastChanges();
-			}
-			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
 				_menu.getSlots().get(1).remove(1);
 				_player.containerMenu.broadcastChanges();
 			}
-			local_random_syringe = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(ResourceLocation.parse("hospitals:syringes"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
+			local_random_syringe = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("hospitals:syringes"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
 			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
-				ItemStack _setstack = local_random_syringe.copy();
-				_setstack.setCount(1);
-				_menu.getSlots().get(2).set(_setstack);
-				_player.containerMenu.broadcastChanges();
-			}
-			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
-				ItemStack _setstack = local_random_syringe.copy();
-				_setstack.setCount(1);
-				_menu.getSlots().get(3).set(_setstack);
+				ItemStack _setstack7 = local_random_syringe.copy();
+				_setstack7.setCount(1);
+				_menu.getSlots().get(2).set(_setstack7);
+				ItemStack _setstack8 = local_random_syringe.copy();
+				_setstack8.setCount(1);
+				_menu.getSlots().get(3).set(_setstack8);
 				_player.containerMenu.broadcastChanges();
 			}
 		} else if ((entity instanceof Player _plrSlotItem && _plrSlotItem.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu9 ? _menu9.getSlots().get(1).getItem() : ItemStack.EMPTY).getItem() == HospitalsModItems.BLOODBAGEMPTY.get()
@@ -48,23 +42,17 @@ public class PurifierLogicProcedure {
 						.get()) {
 			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
 				_menu.getSlots().get(0).remove(1);
-				_player.containerMenu.broadcastChanges();
-			}
-			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
 				_menu.getSlots().get(1).remove(1);
 				_player.containerMenu.broadcastChanges();
 			}
-			local_random_bloodbag = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(ResourceLocation.parse("hospitals:blood_bags"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
+			local_random_bloodbag = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("hospitals:blood_bags"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
 			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
-				ItemStack _setstack = local_random_bloodbag.copy();
-				_setstack.setCount(1);
-				_menu.getSlots().get(2).set(_setstack);
-				_player.containerMenu.broadcastChanges();
-			}
-			if (entity instanceof Player _player && _player.containerMenu instanceof HospitalsModMenus.MenuAccessor _menu) {
-				ItemStack _setstack = new ItemStack(Items.BUCKET).copy();
-				_setstack.setCount(1);
-				_menu.getSlots().get(3).set(_setstack);
+				ItemStack _setstack16 = local_random_bloodbag.copy();
+				_setstack16.setCount(1);
+				_menu.getSlots().get(2).set(_setstack16);
+				ItemStack _setstack17 = new ItemStack(Items.BUCKET).copy();
+				_setstack17.setCount(1);
+				_menu.getSlots().get(3).set(_setstack17);
 				_player.containerMenu.broadcastChanges();
 			}
 		}

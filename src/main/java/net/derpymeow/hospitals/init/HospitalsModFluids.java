@@ -21,8 +21,8 @@ import net.derpymeow.hospitals.HospitalsMod;
 
 public class HospitalsModFluids {
 	public static final DeferredRegister<Fluid> REGISTRY = DeferredRegister.create(ForgeRegistries.FLUIDS, HospitalsMod.MODID);
-	public static final RegistryObject<FlowingFluid> MIXED_BLOOD = REGISTRY.register("mixed_blood", () -> new MixedBloodFluid.Source());
-	public static final RegistryObject<FlowingFluid> FLOWING_MIXED_BLOOD = REGISTRY.register("flowing_mixed_blood", () -> new MixedBloodFluid.Flowing());
+	public static final RegistryObject<FlowingFluid> MIXED_BLOOD = REGISTRY.register("mixed_blood", MixedBloodFluid.Source::new);
+	public static final RegistryObject<FlowingFluid> FLOWING_MIXED_BLOOD = REGISTRY.register("flowing_mixed_blood", MixedBloodFluid.Flowing::new);
 
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static class FluidsClientSideHandler {
