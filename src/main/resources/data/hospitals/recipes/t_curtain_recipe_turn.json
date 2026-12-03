@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hospitals:t_curtainrailsegment"
+    }
+  ],
+  "result": {
+    "item": "hospitals:t_curtainrailsegmentcorner",
+    "count": 1
+  }
+}

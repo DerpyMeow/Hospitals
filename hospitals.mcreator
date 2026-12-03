@@ -10388,6 +10388,84 @@
         ]
       },
       "path": "~/Hospitals/Curtains/Tan/Corner"
+    },
+    {
+      "name": "BCurtainRecipeStraight",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "b_curtain_recipe_straight",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/b_curtain_recipe_straight.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "BCurtainRecipeTurn",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "b_curtain_recipe_turn",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/b_curtain_recipe_turn.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "BCurtainRecipeTurnOpposite",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "b_curtain_recipe_turn_opposite",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/b_curtain_recipe_turn_opposite.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "TCurtainRecipeStraight",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "t_curtain_recipe_straight",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/t_curtain_recipe_straight.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "TCurtainRecipeTurn",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "t_curtain_recipe_turn",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/t_curtain_recipe_turn.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "TCurtainRecipeTurnOpposite",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "t_curtain_recipe_turn_opposite",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/t_curtain_recipe_turn_opposite.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
     }
   ],
   "variable_elements": [
@@ -11783,7 +11861,7 @@
   "workspaceSettings": {
     "modid": "hospitals",
     "modName": "Hospitals (THM Expanded)",
-    "version": "4.0.0",
+    "version": "4.1.0-ALPHA",
     "description": "This Brings Complex Medical Blocks And Items To Minecraft: Based Off Of Leon90\u0027s Mod.",
     "author": "DerpyMeow",
     "websiteURL": "https://www.curseforge.com/minecraft/mc-mods/hospitals",
