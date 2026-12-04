@@ -342,6 +342,7 @@ public class HospitalsModItems {
 	public static final RegistryObject<Item> T_CURTAINRAILSEGMENTCORNER;
 	public static final RegistryObject<Item> T_CURTAINMAINSEGMENTCORNER;
 	public static final RegistryObject<Item> T_CURTAINRAILSSEGMENTEMPTY_CORNER;
+	public static final RegistryObject<Item> EXAM_BED;
 	static {
 		TH_BLOCK = block(HospitalsModBlocks.TH_BLOCK);
 		PH_BLOCK = block(HospitalsModBlocks.PH_BLOCK);
@@ -668,6 +669,7 @@ public class HospitalsModItems {
 		T_CURTAINRAILSEGMENTCORNER = block(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER);
 		T_CURTAINMAINSEGMENTCORNER = block(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER);
 		T_CURTAINRAILSSEGMENTEMPTY_CORNER = block(HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER);
+		EXAM_BED = block(HospitalsModBlocks.EXAM_BED);
 	}
 
 	// Start of user code block custom items

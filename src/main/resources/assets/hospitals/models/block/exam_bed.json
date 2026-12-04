@@ -1,0 +1,14 @@
+{
+  "parent": "hospitals:custom/exam-bed",
+  "textures": {
+    "all": "hospitals:block/base_texture",
+    "particle": "hospitals:block/base_texture",
+    "0": "hospitals:block/base_texture",
+    "1": "hospitals:block/cusion_back_correct_tx",
+    "2": "hospitals:block/cusion_feet_texture",
+    "3": "hospitals:block/pillow_tx_1",
+    "4": "hospitals:block/pillow_tx_2",
+    "5": "hospitals:block/sheet_tx"
+  },
+  "render_type": "solid"
+}

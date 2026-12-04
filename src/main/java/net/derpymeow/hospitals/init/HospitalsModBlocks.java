@@ -187,6 +187,7 @@ public class HospitalsModBlocks {
 	public static final RegistryObject<Block> T_CURTAINRAILSEGMENTCORNER;
 	public static final RegistryObject<Block> T_CURTAINMAINSEGMENTCORNER;
 	public static final RegistryObject<Block> T_CURTAINRAILSSEGMENTEMPTY_CORNER;
+	public static final RegistryObject<Block> EXAM_BED;
 	static {
 		TH_BLOCK = REGISTRY.register("th_block", THBlockBlock::new);
 		PH_BLOCK = REGISTRY.register("ph_block", PHBlockBlock::new);
@@ -361,6 +362,7 @@ public class HospitalsModBlocks {
 		T_CURTAINRAILSEGMENTCORNER = REGISTRY.register("t_curtainrailsegmentcorner", TCurtainrailsegmentcornerBlock::new);
 		T_CURTAINMAINSEGMENTCORNER = REGISTRY.register("t_curtainmainsegmentcorner", TCurtainmainsegmentcornerBlock::new);
 		T_CURTAINRAILSSEGMENTEMPTY_CORNER = REGISTRY.register("t_curtainrailssegmentempty_corner", TCurtainrailssegmentemptyCornerBlock::new);
+		EXAM_BED = REGISTRY.register("exam_bed", ExamBedBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

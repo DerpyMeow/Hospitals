@@ -10466,6 +10466,23 @@
         ]
       },
       "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "ExamBed",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "exam_bed",
+      "metadata": {
+        "files": [
+          "src/main/java/net/derpymeow/hospitals/block/ExamBedBlock.java",
+          "src/main/resources/assets/hospitals/blockstates/exam_bed.json",
+          "src/main/resources/assets/hospitals/models/block/exam_bed.json",
+          "src/main/resources/data/hospitals/loot_tables/blocks/exam_bed.json",
+          "src/main/resources/assets/hospitals/models/item/exam_bed.json"
+        ]
+      },
+      "path": "~/Hospitals/NewBlocks"
     }
   ],
   "variable_elements": [
@@ -10809,7 +10826,8 @@
       "Curtainrailsegment",
       "Curtainrailsegmentcorner",
       "TCurtainrailsegment",
-      "TCurtainrailsegmentcorner"
+      "TCurtainrailsegmentcorner",
+      "ExamBed"
     ],
     "CUSTOM:Hospitalspills": [
       "CreativePill",
@@ -11639,7 +11657,8 @@
       "block.hospitals.t_curtainrailsegmentcorner.description_3": "- Click To Switch Between Closed And Open",
       "block.hospitals.t_curtainrailsegmentcorner": "Tan Curtains (Corner Segment)",
       "block.hospitals.t_curtainmainsegmentcorner": "Curtainmainsegmentcorner",
-      "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner"
+      "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner",
+      "block.hospitals.exam_bed": "Examination Bed"
     }
   },
   "metadata": {

@@ -254,6 +254,7 @@ public class HospitalsModTabs {
 				tabData.accept(HospitalsModBlocks.CURTAINRAILSEGMENTCORNER.get().asItem());
 				tabData.accept(HospitalsModBlocks.T_CURTAINRAILSEGMENT.get().asItem());
 				tabData.accept(HospitalsModBlocks.T_CURTAINRAILSEGMENTCORNER.get().asItem());
+				tabData.accept(HospitalsModBlocks.EXAM_BED.get().asItem());
 			}).withSearchBar().withTabsBefore(FACILITIES_THM.getId()).build());
 	public static final RegistryObject<CreativeModeTab> HOSPITALSPILLS = REGISTRY.register("hospitalspills",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.hospitals.hospitalspills")).icon(() -> new ItemStack(HospitalsModItems.PILL.get())).displayItems((parameters, tabData) -> {

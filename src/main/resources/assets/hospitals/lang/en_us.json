@@ -732,5 +732,6 @@
   "block.hospitals.t_curtainrailsegmentcorner.description_3": "- Click To Switch Between Closed And Open",
   "block.hospitals.t_curtainrailsegmentcorner": "Tan Curtains (Corner Segment)",
   "block.hospitals.t_curtainmainsegmentcorner": "Curtainmainsegmentcorner",
-  "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner"
+  "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner",
+  "block.hospitals.exam_bed": "Examination Bed"
 }
