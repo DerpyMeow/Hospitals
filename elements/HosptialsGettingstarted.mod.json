@@ -250,7 +250,14 @@
       "Sbtosir",
       "Bsrr",
       "Bpr",
-      "Bbr"
+      "Bbr",
+      "BCurtainRecipeStraight",
+      "BCurtainRecipeTurn",
+      "BCurtainRecipeTurnOpposite",
+      "TCurtainRecipeStraight",
+      "TCurtainRecipeTurn",
+      "TCurtainRecipeTurnOpposite",
+      "Ebedrec"
     ],
     "rewardXP": 0,
     "achievementType": "task",

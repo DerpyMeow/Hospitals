@@ -248,6 +248,9 @@ public class HospitalsModTabs {
 				tabData.accept(HospitalsModItems.IDCARDVARIENT_1.get());
 				tabData.accept(HospitalsModItems.IDCARDVARIENT_2.get());
 				tabData.accept(HospitalsModItems.IDCARDVARIENT_3.get());
+				tabData.accept(HospitalsModItems.IDCARDVARIENT_4.get());
+				tabData.accept(HospitalsModItems.IDCARDVARIENT_5.get());
+				tabData.accept(HospitalsModItems.IDCARDVARIENT_6.get());
 				tabData.accept(HospitalsModItems.PATIENTWRISTBAND.get());
 				tabData.accept(HospitalsModBlocks.ID_CARD_SCANNER.get().asItem());
 				tabData.accept(HospitalsModBlocks.CURTAIN_RAIL_SEGMENT.get().asItem());

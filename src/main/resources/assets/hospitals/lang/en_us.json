@@ -733,5 +733,8 @@
   "block.hospitals.t_curtainrailsegmentcorner": "Tan Curtains (Corner Segment)",
   "block.hospitals.t_curtainmainsegmentcorner": "Curtainmainsegmentcorner",
   "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner",
-  "block.hospitals.exam_bed": "Examination Bed"
+  "block.hospitals.exam_bed": "Examination Bed",
+  "item.hospitals.idcardvarient_4": "ID Card (Varient #4)",
+  "item.hospitals.idcardvarient_5": "ID Card (Varient #5)",
+  "item.hospitals.idcardvarient_6": "ID Card (Varient #6)"
 }

@@ -343,6 +343,9 @@ public class HospitalsModItems {
 	public static final RegistryObject<Item> T_CURTAINMAINSEGMENTCORNER;
 	public static final RegistryObject<Item> T_CURTAINRAILSSEGMENTEMPTY_CORNER;
 	public static final RegistryObject<Item> EXAM_BED;
+	public static final RegistryObject<Item> IDCARDVARIENT_4;
+	public static final RegistryObject<Item> IDCARDVARIENT_5;
+	public static final RegistryObject<Item> IDCARDVARIENT_6;
 	static {
 		TH_BLOCK = block(HospitalsModBlocks.TH_BLOCK);
 		PH_BLOCK = block(HospitalsModBlocks.PH_BLOCK);
@@ -670,6 +673,9 @@ public class HospitalsModItems {
 		T_CURTAINMAINSEGMENTCORNER = block(HospitalsModBlocks.T_CURTAINMAINSEGMENTCORNER);
 		T_CURTAINRAILSSEGMENTEMPTY_CORNER = block(HospitalsModBlocks.T_CURTAINRAILSSEGMENTEMPTY_CORNER);
 		EXAM_BED = block(HospitalsModBlocks.EXAM_BED);
+		IDCARDVARIENT_4 = REGISTRY.register("idcardvarient_4", Idcardvarient4Item::new);
+		IDCARDVARIENT_5 = REGISTRY.register("idcardvarient_5", Idcardvarient5Item::new);
+		IDCARDVARIENT_6 = REGISTRY.register("idcardvarient_6", Idcardvarient6Item::new);
 	}
 
 	// Start of user code block custom items

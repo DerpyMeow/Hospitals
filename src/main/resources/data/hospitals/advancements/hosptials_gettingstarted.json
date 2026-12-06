@@ -246,7 +246,14 @@
       "hospitals:sbtosir",
       "hospitals:bsrr",
       "hospitals:bpr",
-      "hospitals:bbr"
+      "hospitals:bbr",
+      "hospitals:b_curtain_recipe_straight",
+      "hospitals:b_curtain_recipe_turn",
+      "hospitals:b_curtain_recipe_turn_opposite",
+      "hospitals:t_curtain_recipe_straight",
+      "hospitals:t_curtain_recipe_turn",
+      "hospitals:t_curtain_recipe_turn_opposite",
+      "hospitals:ebedrec"
     ]
   },
   "parent": "minecraft:adventure/adventuring_time"

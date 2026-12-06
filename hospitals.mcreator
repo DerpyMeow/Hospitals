@@ -9266,7 +9266,7 @@
           "src/main/resources/assets/hospitals/models/item/idcardvarient_1.json"
         ]
       },
-      "path": "~/Hospitals/RP-ITEMS"
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
     },
     {
       "name": "Idcardvarient2",
@@ -9280,7 +9280,7 @@
           "src/main/resources/assets/hospitals/models/item/idcardvarient_2.json"
         ]
       },
-      "path": "~/Hospitals/RP-ITEMS"
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
     },
     {
       "name": "Idcardvarient3",
@@ -9294,7 +9294,7 @@
           "src/main/resources/assets/hospitals/models/item/idcardvarient_3.json"
         ]
       },
-      "path": "~/Hospitals/RP-ITEMS"
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
     },
     {
       "name": "Patientwristband",
@@ -10496,6 +10496,87 @@
         ]
       },
       "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "Idcardvarient4",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcardvarient_4",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/hospitals/models/item/idcardvarient_4.json",
+          "src/main/java/net/derpymeow/hospitals/item/Idcardvarient4Item.java"
+        ]
+      },
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
+    },
+    {
+      "name": "Idcardvarient5",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcardvarient_5",
+      "metadata": {
+        "files": [
+          "src/main/java/net/derpymeow/hospitals/item/Idcardvarient5Item.java",
+          "src/main/resources/assets/hospitals/models/item/idcardvarient_5.json"
+        ]
+      },
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
+    },
+    {
+      "name": "Idcardvarient6",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcardvarient_6",
+      "metadata": {
+        "files": [
+          "src/main/java/net/derpymeow/hospitals/item/Idcardvarient6Item.java",
+          "src/main/resources/assets/hospitals/models/item/idcardvarient_6.json"
+        ]
+      },
+      "path": "~/Hospitals/RP-ITEMS/ID_Cards"
+    },
+    {
+      "name": "Idcard4recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcard_4recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/idcard_4recipe.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "Idcard5recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcard_5recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/idcard_5recipe.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
+    },
+    {
+      "name": "Idcard6recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "idcard_6recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/idcard_6recipe.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
     }
   ],
   "variable_elements": [
@@ -10601,7 +10682,10 @@
     "ITEMS:mod:valid_id_for_scanner": [
       "CUSTOM:Idcardvarient1",
       "CUSTOM:Idcardvarient2",
-      "CUSTOM:Idcardvarient3"
+      "CUSTOM:Idcardvarient3",
+      "CUSTOM:Idcardvarient4",
+      "CUSTOM:Idcardvarient5",
+      "CUSTOM:Idcardvarient6"
     ],
     "ITEMS:minecraft:head_armor": [],
     "ITEMS:minecraft:chest_armor": [],
@@ -10834,6 +10918,9 @@
       "Idcardvarient1",
       "Idcardvarient2",
       "Idcardvarient3",
+      "Idcardvarient4",
+      "Idcardvarient5",
+      "Idcardvarient6",
       "Patientwristband",
       "IDCardScanner",
       "Curtainrailsegment",
@@ -11671,7 +11758,10 @@
       "block.hospitals.t_curtainrailsegmentcorner": "Tan Curtains (Corner Segment)",
       "block.hospitals.t_curtainmainsegmentcorner": "Curtainmainsegmentcorner",
       "block.hospitals.t_curtainrailssegmentempty_corner": "Curtainrailssegmentempty Corner",
-      "block.hospitals.exam_bed": "Examination Bed"
+      "block.hospitals.exam_bed": "Examination Bed",
+      "item.hospitals.idcardvarient_4": "ID Card (Varient #4)",
+      "item.hospitals.idcardvarient_5": "ID Card (Varient #5)",
+      "item.hospitals.idcardvarient_6": "ID Card (Varient #6)"
     }
   },
   "metadata": {
@@ -11737,7 +11827,12 @@
           },
           {
             "name": "RP-ITEMS",
-            "children": []
+            "children": [
+              {
+                "name": "ID_Cards",
+                "children": []
+              }
+            ]
           },
           {
             "name": "hospitals-command",
@@ -11897,7 +11992,7 @@
   "workspaceSettings": {
     "modid": "hospitals",
     "modName": "Hospitals (THM Expanded)",
-    "version": "4.1.0-ALPHA",
+    "version": "4.1.0",
     "description": "This Brings Complex Medical Blocks And Items To Minecraft: Based Off Of Leon90\u0027s Mod.",
     "author": "DerpyMeow",
     "websiteURL": "https://www.curseforge.com/minecraft/mc-mods/hospitals",
