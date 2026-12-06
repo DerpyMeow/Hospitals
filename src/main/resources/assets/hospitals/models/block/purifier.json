@@ -1,13 +1,10 @@
 {
-  "parent": "block/cube",
+  "parent": "hospitals:custom/purifier",
   "textures": {
-    "down": "hospitals:block/pf_sides",
-    "up": "hospitals:block/pf_top",
-    "north": "hospitals:block/pf_sides",
-    "east": "hospitals:block/pf_sides",
-    "south": "hospitals:block/pf_sides",
-    "west": "hospitals:block/pf_sides",
-    "particle": "hospitals:block/pf_sides"
+    "all": "hospitals:block/pf_sides",
+    "particle": "hospitals:block/pf_sides",
+    "8": "hospitals:block/use_this_one_pf_stitched",
+    "missing": "hospitals:block/"
   },
   "render_type": "solid"
 }

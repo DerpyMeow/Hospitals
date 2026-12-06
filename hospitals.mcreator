@@ -10482,7 +10482,20 @@
           "src/main/resources/assets/hospitals/models/item/exam_bed.json"
         ]
       },
-      "path": "~/Hospitals/NewBlocks"
+      "path": "~/Hospitals/NewBlocks/ExamBed"
+    },
+    {
+      "name": "Ebedrec",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ebedrec",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/hospitals/recipes/ebedrec.json"
+        ]
+      },
+      "path": "~/Crafting Recipes"
     }
   ],
   "variable_elements": [
@@ -11714,6 +11727,10 @@
               },
               {
                 "name": "Walls",
+                "children": []
+              },
+              {
+                "name": "ExamBed",
                 "children": []
               }
             ]

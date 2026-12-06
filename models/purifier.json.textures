@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "8": "use_this_one_pf_stitched",
+        "missing": ""
+      }
+    }
+  }
+}
