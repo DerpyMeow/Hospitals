@@ -1,35 +1,51 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/hospitals",
-  "1.21.1": {
-    "4.0.0": "See Updates On Curseforge"
+  "1.21.8": {
+    "4.1.0": "See Updates On Curseforge"
   },
-  "1.20.1": {
+  "1.21.4": {
+    "4.1.0": "See Updates On Curseforge"
+  },
+  "1.21.1": {
+    "4.1.0": "See Updates On Curseforge",
     "4.0.0": "See Updates On Curseforge"
   },
   "1.20.6": {
+    "4.1.0": "See Updates On Curseforge",
     "4.0.0": "See Updates On Curseforge"
   },
   "1.20.4": {
+    "4.1.0": "See Updates On Curseforge",
+    "4.0.0": "See Updates On Curseforge"
+  },
+  "1.20.1": {
+    "4.1.0": "See Updates On Curseforge",
     "4.0.0": "See Updates On Curseforge"
   },
   "1.19.4": {
+    "4.1.0": "See Updates On Curseforge",
     "4.0.0": "See Updates On Curseforge"
   },
   "1.19.2": {
+    "4.1.0": "See Updates On Curseforge",
     "4.0.0": "See Updates On Curseforge"
   },
   "promos": {
-    "1.21.1-latest": "4.0.0",
-    "1.21.1-recommended": "4.0.0",
-    "1.20.1-latest": "4.0.0",
-    "1.20.1-recommended": "4.0.0",
-    "1.20.6-latest": "4.0.0",
-    "1.20.6-recommended": "4.0.0",
-    "1.20.4-latest": "4.0.0",
-    "1.20.4-recommended": "4.0.0",
-    "1.19.4-latest": "4.0.0",
-    "1.19.4-recommended": "4.0.0",
-    "1.19.2-latest": "4.0.0",
-    "1.19.2-recommended": "4.0.0"
+    "1.21.8-latest": "4.1.0",
+    "1.21.8-recommended": "4.1.0",
+    "1.21.4-latest": "4.1.0",
+    "1.21.4-recommended": "4.1.0",
+    "1.21.1-latest": "4.1.0",
+    "1.21.1-recommended": "4.1.0",
+    "1.20.6-latest": "4.1.0",
+    "1.20.6-recommended": "4.1.0",
+    "1.20.4-latest": "4.1.0",
+    "1.20.4-recommended": "4.1.0",
+    "1.20.1-latest": "4.1.0",
+    "1.20.1-recommended": "4.1.0",
+    "1.19.4-latest": "4.1.0",
+    "1.19.4-recommended": "4.1.0",
+    "1.19.2-latest": "4.1.0",
+    "1.19.2-recommended": "4.1.0"
   }
 }

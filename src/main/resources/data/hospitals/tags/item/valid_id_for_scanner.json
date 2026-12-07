@@ -1,8 +1,11 @@
 {
   "replace": false,
   "values": [
+    "hospitals:idcardvarient_4",
     "hospitals:idcardvarient_3",
     "hospitals:idcardvarient_2",
-    "hospitals:idcardvarient_1"
+    "hospitals:idcardvarient_1",
+    "hospitals:idcardvarient_6",
+    "hospitals:idcardvarient_5"
   ]
 }
